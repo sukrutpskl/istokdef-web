@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { NAV_LINKS, SITE_NAME } from '@/lib/constants';
 import { Menu, X } from 'lucide-react';
+import ThemeSwitcher from './ThemeSwitcher';
+
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -33,14 +35,18 @@ export default function Header() {
             ))}
           </nav>
 
-          <button
-            className="header__mobile-toggle"
-            onClick={() => setMobileOpen(true)}
-            aria-label="Menüyü aç"
-            style={{ position: 'absolute', right: 'var(--space-6)', top: 'var(--space-4)' }}
-          >
-            <Menu size={24} />
-          </button>
+          <div style={{ position: 'absolute', right: 'var(--space-6)', top: 'var(--space-4)', display: 'flex', alignItems: 'center', gap: 'var(--space-3)' }}>
+            <ThemeSwitcher />
+            <button
+              className="header__mobile-toggle"
+              onClick={() => setMobileOpen(true)}
+              aria-label="Menüyü aç"
+              style={{ position: 'static' }}
+            >
+              <Menu size={24} />
+            </button>
+          </div>
+
         </div>
       </header>
 
