@@ -5,47 +5,58 @@ import { Palette, Check } from 'lucide-react';
 
 const THEMES = [
   {
-    name: 'Tokat Yeşili',
-    id: 'green',
-    primary: '#1B4332',
-    primaryLight: '#2D6A4F',
-    primaryDark: '#0B2618',
+    name: 'Asil Bordo',
+    id: 'bordo',
+    primary: '#70011D',
+    primaryLight: '#941A33',
+    primaryDark: '#480112',
     accent: '#D4A843'
   },
   {
-    name: 'Deniz Mavisi',
-    id: 'blue',
-    primary: '#1E3A8A',
-    primaryLight: '#3B82F6',
-    primaryDark: '#172554',
-    accent: '#60A5FA'
+    name: 'Bereket Yeşili',
+    id: 'green',
+    primary: '#2D5A27',
+    primaryLight: '#408038',
+    primaryDark: '#1A3316',
+    accent: '#D4A843'
   },
   {
-    name: 'Asil Bordo',
-    id: 'red',
-    primary: '#7F1D1D',
-    primaryLight: '#B91C1C',
-    primaryDark: '#450A0A',
-    accent: '#F87171'
-  },
-  {
-    name: 'Altın Sarısı',
+    name: 'Güneş Altını',
     id: 'gold',
-    primary: '#854D0E',
-    primaryLight: '#A16207',
-    primaryDark: '#422006',
-    accent: '#FACC15'
+    primary: '#D4A843',
+    primaryLight: '#E8C968',
+    primaryDark: '#B8922E',
+    accent: '#70011D'
+  },
+  {
+    name: 'Toprak Kahvesi',
+    id: 'brown',
+    primary: '#5D4037',
+    primaryLight: '#795548',
+    primaryDark: '#3E2723',
+    accent: '#D4A843'
   }
 ];
 
 export default function ThemeSwitcher() {
   const [isOpen, setIsOpen] = useState(false);
-  const [activeTheme, setActiveTheme] = useState('green');
+  const [activeTheme, setActiveTheme] = useState('bordo');
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem('site-theme') || 'green';
-    setActiveTheme(savedTheme);
-    applyTheme(savedTheme);
+    // Force Bordo if it's the first visit, if the saved theme is invalid, 
+    // or if we need to migration (versioning the theme setting)
+    const CURRENT_THEME_VERSION = 'v2'; // Increment this to force a reset
+    const savedTheme = localStorage.getItem('site-theme');
+    const themeVersion = localStorage.getItem('site-theme-version');
+    
+    const isValidTheme = THEMES.some(t => t.id === savedTheme);
+    
+    if (!isValidTheme || themeVersion !== CURRENT_THEME_VERSION) {
+      applyTheme('bordo');
+      localStorage.setItem('site-theme-version', CURRENT_THEME_VERSION);
+    } else {
+      applyTheme(savedTheme!);
+    }
   }, []);
 
   const applyTheme = (themeId: string) => {

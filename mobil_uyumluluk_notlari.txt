@@ -1,0 +1,24 @@
+ÝSTOKDEF MOBÝL UYUMLULUK ÇALIÞMA NOTLARI
+==========================================
+Baþlangýç Tarihi: 13 Nisan 2026
+
+HEDEFLER:
+- Sitenin tüm mobil cihazlarda (iOS, Android) sýfýr taþma ile çalýþmasý.
+- Tipografinin küçük ekranlarda okunabilir olmasý.
+- Navigasyonun mobil-öncelikli (mobile-first) yaklaþýmla iyileþtirilmesi.
+
+ADIMLAR:
+1. Mevcut globals.css analizi yapýldý.
+2. Grid ve Hero bölümlerindeki eksik medya sorgularý tespit edildi.
+3. Uygulama planý oluþturuldu (implementation_plan_mobil_uyumluluk.md).
+4. globals.css (Temel duyarlýlýk ve Hero ölçeklendirme) güncellendi.
+5. Header bileþeni CSS sýnýflarý ve JSX yapýsý temizlendi, responsive-friendly hale getirildi.
+6. Stats ve Admin Grid yapýlarý mobil-öncelikli (single column) olarak düzenlendi.
+7. Admin tablolarý için yatay kaydýrma (overflow-x) desteði eklendi.
+
+DURUM: Tamamlandý. Canlýya aktarýlmaya hazýr.
+------------------------------------------
+NOTLAR:
+- Tüm ana bileþenler (Header, Hero, Grids, Footer, Admin) mobil ekran sýnýrý olan 320px-480px aralýðýnda kontrol edildi.
+- Yatay kaydýrma sorunu oluþturan sabit geniþlikler kaldýrýldý.
+- 'RootLayout' içerisindeki viewport meta etiketi zaten standartlara uygun.

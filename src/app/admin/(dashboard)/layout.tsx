@@ -102,6 +102,17 @@ export default async function AdminLayout({ children }: { children: React.ReactN
               </Link>
             </li>
 
+            {process.env.NEXT_PUBLIC_ENVIRONMENT === 'test' && (
+              <>
+                <li style={navHeaderStyle}>Yayınlama</li>
+                <li>
+                  <Link href="/admin/yayinla" className="admin-nav-link" style={navSyncStyle}>
+                    <LayoutDashboard size={20} /> Canlıya Aktar
+                  </Link>
+                </li>
+              </>
+            )}
+
           </ul>
         </nav>
         
@@ -178,4 +189,11 @@ const navHeaderStyle = {
   fontSize: '11px', textTransform: 'uppercase' as const, letterSpacing: '1px',
   color: 'rgba(255,255,255,0.4)', marginTop: 'var(--space-4)', marginBottom: 'var(--space-2)',
   paddingLeft: 'var(--space-4)'
+};
+
+const navSyncStyle = {
+  ...navLinkStyle,
+  background: 'rgba(52, 211, 153, 0.1)',
+  color: '#34D399',
+  fontWeight: 600
 };

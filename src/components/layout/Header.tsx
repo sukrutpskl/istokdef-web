@@ -16,12 +16,12 @@ export default function Header() {
     <>
       <header className="header">
         <div className="header__inner" style={{ flexDirection: 'column', height: 'auto', padding: 'var(--space-4) 0' }}>
-          <Link href="/" className="header__logo" style={{ marginBottom: 'var(--space-4)' }}>
+          <Link href="/" className="header__logo" style={{ marginBottom: 'var(--space-2)' }}>
             <span className="header__logo-icon">İ</span>
             <span>{SITE_NAME}</span>
           </Link>
 
-          <nav className="header__nav" style={{ display: 'flex', justifyContent: 'center', width: '100%', borderTop: '1px solid var(--color-border-light)', paddingTop: 'var(--space-2)' }}>
+          <nav className="header__nav" style={{ width: '100%', display: 'flex', justifyContent: 'center', gap: 'var(--space-1)', marginTop: 'var(--space-2)' }}>
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
@@ -35,18 +35,16 @@ export default function Header() {
             ))}
           </nav>
 
-          <div style={{ position: 'absolute', right: 'var(--space-6)', top: 'var(--space-4)', display: 'flex', alignItems: 'center', gap: 'var(--space-3)' }}>
+          <div className="header__actions" style={{ position: 'absolute', right: 'var(--space-6)', top: '50%', transform: 'translateY(-50%)', display: 'flex', alignItems: 'center', gap: 'var(--space-3)' }}>
             <ThemeSwitcher />
             <button
               className="header__mobile-toggle"
               onClick={() => setMobileOpen(true)}
               aria-label="Menüyü aç"
-              style={{ position: 'static' }}
             >
               <Menu size={24} />
             </button>
           </div>
-
         </div>
       </header>
 
