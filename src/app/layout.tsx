@@ -25,8 +25,33 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: SITE_FULL_NAME,
+    url: 'https://istokdef.org',
+    logo: 'https://istokdef.org/logo.png',
+    description: SITE_DESCRIPTION,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'İstanbul',
+      addressCountry: 'TR',
+    },
+    sameAs: [
+      'https://facebook.com/istokdef',
+      'https://instagram.com/istokdef',
+      'https://twitter.com/istokdef',
+    ],
+  };
+
   return (
-    <html lang="tr">
+    <html lang="tr" suppressHydrationWarning>
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      </head>
       <body>
         {children}
       </body>

@@ -7,57 +7,45 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-// ==========================================
-// KULLANICI & ROL YÖNETİMİ
-// ==========================================
-
 model User {
   id            Int            @id @default(autoincrement())
   name          String
   email         String         @unique
   passwordHash  String
-  role          Role           @relation(fields: [roleId], references: [id])
   roleId        Int
   isActive      Boolean        @default(true)
   createdAt     DateTime       @default(now())
   updatedAt     DateTime       @updatedAt
   announcements Announcement[]
   events        Event[]
+  role          Role           @relation(fields: [roleId], references: [id])
 }
 
 model Role {
   id          Int    @id @default(autoincrement())
   name        String @unique
   slug        String @unique
-  permissions String @default("{}") // JSON string
+  permissions String @default("{}")
   users       User[]
 }
 
-// ==========================================
-// DUYURULAR / HABERLER
-// ==========================================
-
 model Announcement {
-  id            Int      @id @default(autoincrement())
+  id            Int       @id @default(autoincrement())
   title         String
-  slug          String   @unique
-  content       String   // Rich text HTML
-  summary       String   @default("")
-  coverImage    String   @default("")
-  status        String   @default("draft") // draft, published, archived
-  isFeatured    Boolean  @default(false)
-  publishDate   DateTime @default(now())
+  slug          String    @unique
+  content       String
+  summary       String    @default("")
+  coverImage    String    @default("")
+  status        String    @default("draft")
+  isFeatured    Boolean   @default(false)
+  publishDate   DateTime  @default(now())
   scheduledDate DateTime?
-  sortOrder     Int      @default(0)
-  author        User     @relation(fields: [authorId], references: [id])
+  sortOrder     Int       @default(0)
   authorId      Int
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  author        User      @relation(fields: [authorId], references: [id])
 }
-
-// ==========================================
-// ETKİNLİKLER
-// ==========================================
 
 model Event {
   id          Int          @id @default(autoincrement())
@@ -68,19 +56,15 @@ model Event {
   eventDate   DateTime
   eventTime   String       @default("")
   location    String       @default("")
-  status      String       @default("upcoming") // upcoming, past, cancelled
+  status      String       @default("upcoming")
   isFeatured  Boolean      @default(false)
-  author      User         @relation(fields: [authorId], references: [id])
   authorId    Int
-  albums      PhotoAlbum[]
-  videos      Video[]
   createdAt   DateTime     @default(now())
   updatedAt   DateTime     @updatedAt
+  author      User         @relation(fields: [authorId], references: [id])
+  albums      PhotoAlbum[]
+  videos      Video[]
 }
-
-// ==========================================
-// FOTOĞRAF GALERİSİ
-// ==========================================
 
 model PhotoAlbum {
   id          Int      @id @default(autoincrement())
@@ -89,29 +73,25 @@ model PhotoAlbum {
   description String   @default("")
   coverImage  String   @default("")
   category    String   @default("")
-  event       Event?   @relation(fields: [eventId], references: [id])
   eventId     Int?
   sortOrder   Int      @default(0)
   isPublished Boolean  @default(true)
-  photos      Photo[]
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+  photos      Photo[]
+  event       Event?   @relation(fields: [eventId], references: [id])
 }
 
 model Photo {
   id            Int        @id @default(autoincrement())
-  album         PhotoAlbum @relation(fields: [albumId], references: [id], onDelete: Cascade)
   albumId       Int
   filePath      String
   thumbnailPath String     @default("")
   caption       String     @default("")
   sortOrder     Int        @default(0)
   createdAt     DateTime   @default(now())
+  album         PhotoAlbum @relation(fields: [albumId], references: [id], onDelete: Cascade)
 }
-
-// ==========================================
-// VİDEO GALERİSİ
-// ==========================================
 
 model Video {
   id          Int      @id @default(autoincrement())
@@ -119,37 +99,28 @@ model Video {
   slug        String   @unique
   description String   @default("")
   coverImage  String   @default("")
-  videoUrl    String   // YouTube URL or embed
+  videoUrl    String
   category    String   @default("")
-  event       Event?   @relation(fields: [eventId], references: [id])
   eventId     Int?
   isPublished Boolean  @default(true)
   sortOrder   Int      @default(0)
   createdAt   DateTime @default(now())
-
   updatedAt   DateTime @updatedAt
+  event       Event?   @relation(fields: [eventId], references: [id])
 }
-
-// ==========================================
-// YÖNETİM KURULU
-// ==========================================
 
 model BoardMember {
   id         Int      @id @default(autoincrement())
   fullName   String
-  title      String   // Başkan, Üye, vb
+  title      String
   photo      String   @default("")
   bio        String   @default("")
-  memberType String   @default("member") // president, vice_president, member, substitute
+  memberType String   @default("member")
   sortOrder  Int      @default(0)
   isActive   Boolean  @default(true)
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
 }
-
-// ==========================================
-// İLÇELER
-// ==========================================
 
 model District {
   id             Int      @id @default(autoincrement())
@@ -164,10 +135,6 @@ model District {
   updatedAt      DateTime @updatedAt
 }
 
-// ==========================================
-// KOMİSYONLAR
-// ==========================================
-
 model Commission {
   id          Int                @id @default(autoincrement())
   name        String
@@ -177,23 +144,19 @@ model Commission {
   image       String             @default("")
   sortOrder   Int                @default(0)
   isActive    Boolean            @default(true)
-  members     CommissionMember[]
   createdAt   DateTime           @default(now())
   updatedAt   DateTime           @updatedAt
+  members     CommissionMember[]
 }
 
 model CommissionMember {
   id           Int        @id @default(autoincrement())
-  commission   Commission @relation(fields: [commissionId], references: [id], onDelete: Cascade)
   commissionId Int
   fullName     String
   title        String     @default("")
   sortOrder    Int        @default(0)
+  commission   Commission @relation(fields: [commissionId], references: [id], onDelete: Cascade)
 }
-
-// ==========================================
-// SABİT SAYFALAR
-// ==========================================
 
 model Page {
   id              Int      @id @default(autoincrement())
@@ -202,50 +165,34 @@ model Page {
   content         String   @default("")
   metaTitle       String   @default("")
   metaDescription String   @default("")
-  status          String   @default("published") // draft, published
+  status          String   @default("published")
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
 }
-
-// ==========================================
-// SİTE AYARLARI
-// ==========================================
 
 model SiteSetting {
   id    Int    @id @default(autoincrement())
   key   String @unique
   value String @default("")
-  type  String @default("text") // text, image, json, html
+  type  String @default("text")
 }
-
-// ==========================================
-// SOSYAL MEDYA LİNKLERİ
-// ==========================================
 
 model SocialLink {
   id        Int     @id @default(autoincrement())
-  platform  String  // instagram, facebook, twitter, youtube, whatsapp
+  platform  String
   url       String  @default("")
   icon      String  @default("")
   sortOrder Int     @default(0)
   isActive  Boolean @default(true)
 }
 
-// ==========================================
-// İLETİŞİM BİLGİLERİ
-// ==========================================
-
 model ContactInfo {
   id        Int    @id @default(autoincrement())
-  type      String // address, phone, email, map
+  type      String
   label     String @default("")
   value     String
   sortOrder Int    @default(0)
 }
-
-// ==========================================
-// İLETİŞİM FORMU MESAJLARI
-// ==========================================
 
 model ContactMessage {
   id          Int      @id @default(autoincrement())
@@ -256,19 +203,16 @@ model ContactMessage {
   isRead      Boolean  @default(false)
   createdAt   DateTime @default(now())
 }
-// ==========================================
-// ANA SAYFA SLIDER
-// ==========================================
 
 model HeroSlide {
-  id          Int      @id @default(autoincrement())
-  title       String
-  subtitle    String?
-  image       String   // Background image
-  buttonText  String?  @default("Detaylı Bilgi")
-  buttonUrl   String?  @default("/")
-  sortOrder   Int      @default(0)
-  isActive    Boolean  @default(true)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id         Int      @id @default(autoincrement())
+  title      String
+  subtitle   String?
+  image      String
+  buttonText String?  @default("Detaylı Bilgi")
+  buttonUrl  String?  @default("/")
+  sortOrder  Int      @default(0)
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
 }

@@ -77,10 +77,10 @@ async function StatsSection() {
   const districtCount = await prisma.district.count({ where: { isActive: true } });
 
   const stats = [
-    { icon: <Users size={24} />, number: String(memberCount), label: 'Yönetim Kurulu' },
-    { icon: <Megaphone size={24} />, number: String(announcementCount), label: 'Duyuru' },
-    { icon: <Calendar size={24} />, number: String(eventCount), label: 'Etkinlik' },
-    { icon: <MapPin size={24} />, number: String(districtCount), label: 'Tokat İlçesi' },
+    { icon: <Users size={24} />, number: String(memberCount), label: 'Yönetim Kurulu', href: '/yonetim-kurulu' },
+    { icon: <Megaphone size={24} />, number: String(announcementCount), label: 'Duyuru', href: '/duyurular' },
+    { icon: <Calendar size={24} />, number: String(eventCount), label: 'Etkinlik', href: '/etkinlikler' },
+    { icon: <MapPin size={24} />, number: String(districtCount), label: 'Tokat İlçesi', href: '/ilceler' },
   ];
 
   return (
@@ -88,11 +88,11 @@ async function StatsSection() {
       <div className="container">
         <div className="stats">
           {stats.map((stat, i) => (
-            <div key={i} className="stat-card">
+            <Link key={i} href={stat.href} className="stat-card" style={{ textDecoration: 'none', color: 'inherit' }}>
               <div className="stat-card__icon">{stat.icon}</div>
               <div className="stat-card__number">{stat.number}</div>
               <div className="stat-card__label">{stat.label}</div>
-            </div>
+            </Link>
           ))}
         </div>
       </div>

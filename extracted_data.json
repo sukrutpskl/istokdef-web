@@ -1,0 +1,128 @@
+{
+  "boardMembers": [
+    {
+      "fullName": "Ahmet YILMAZ",
+      "title": "Başkan",
+      "memberType": "president"
+    },
+    {
+      "fullName": "Ümit Demir",
+      "title": "sekreter",
+      "memberType": "member"
+    },
+    {
+      "fullName": "Yrd Müslüm Akpınar",
+      "title": "Sekreter",
+      "memberType": "member"
+    },
+    {
+      "fullName": "Ahmet Yılmaz",
+      "title": "Yönetim Kurulu Üyesi",
+      "memberType": "member"
+    },
+    {
+      "fullName": "Hüseyin Özil",
+      "title": "Yönetim Kurulu Üyesi",
+      "memberType": "member"
+    },
+    {
+      "fullName": "Ali İhsan",
+      "title": "Yönetim Kurulu Üyesi",
+      "memberType": "member"
+    }
+  ],
+  "districts": [
+    {
+      "name": "Artova",
+      "slug": "artova"
+    },
+    {
+      "name": "Erbaa",
+      "slug": "erbaa"
+    },
+    {
+      "name": "Pazar",
+      "slug": "pazar"
+    },
+    {
+      "name": "Sulusaray",
+      "slug": "sulusaray"
+    },
+    {
+      "name": "Zile",
+      "slug": "zile"
+    },
+    {
+      "name": "İstanbul",
+      "slug": "istanbul"
+    },
+    {
+      "name": "Almus",
+      "slug": "almus"
+    },
+    {
+      "name": "Başçiftlik",
+      "slug": "basciftlik"
+    },
+    {
+      "name": "Niksar",
+      "slug": "niksar"
+    },
+    {
+      "name": "Reşadiye",
+      "slug": "resadiye"
+    },
+    {
+      "name": "Turhal",
+      "slug": "turhal"
+    },
+    {
+      "name": "Yeşilyurt",
+      "slug": "yesilyurt"
+    }
+  ],
+  "announcements": [
+    {
+      "title": "Tokat konfederasyonu Genel başkanı Sayın Ahmet Yılmaz ve beraberindeki heyet  Türkiye Tes iş Genel Başkan yardımcısı Hemşehrimiz Sayın Hüseyin Özil beyi makamında ziyaret",
+      "url": "https://tokkon.com/tokat-konfederasyonu-genel-baskani-sayin-ahmet-yilmaz-ve-beraberindeki-heyet-turkiye-tes-is-genel-baskan-yardimcisi-hemsehrimiz-sayin-huseyin-ozil-beyi-makaminda-ziyaret/",
+      "date": "2026-04-12T16:41:57.194Z",
+      "content": "Tokat konfederasyonu Genel başkanı Sayın Ahmet Yılmaz ve beraberindeki heyet  Türkiye Tes iş Genel Başkan yardımcısı Hemşehrimiz Sayın Hüseyin Özil beyi makamında ziyaret",
+      "status": "published"
+    },
+    {
+      "title": "KANDİLİNİZ MÜBAREK OLSUN…",
+      "url": "https://tokkon.com/kandiliniz-mubarek-olsun/",
+      "date": "2026-04-12T16:41:57.195Z",
+      "content": "KANDİLİNİZ MÜBAREK OLSUN…",
+      "status": "published"
+    },
+    {
+      "title": "GÖNÜL BİRLİKTELİĞİNDE NEZAKETLİ, VEFALI VE HOŞGÖRÜLÜ BİR STK OLMAK.!",
+      "url": "https://tokkon.com/gonul-birlikteliginde-nezaketli-vefali-ve-hosgorulu-bir-stk-olmak/",
+      "date": "2026-04-12T16:41:57.195Z",
+      "content": "GÖNÜL BİRLİKTELİĞİNDE NEZAKETLİ, VEFALI VE HOŞGÖRÜLÜ BİR STK OLMAK.!",
+      "status": "published"
+    },
+    {
+      "title": "Tokat Konfederasyonu olarak, Ankara İl Milli Eğitim Müdürü görevine atanan kıymetli hemşehrimiz Sayın Murat Küçükali’yi makamında ziyaret",
+      "url": "https://tokkon.com/tokat-konfederasyonu-olarak-ankara-il-milli-egitim-muduru-gorevine-atanan-kiymetli-hemsehrimiz-sayin-murat-kucukaliyi-makaminda-ziyaret/",
+      "date": "2026-04-12T16:41:57.195Z",
+      "content": "Tokat Konfederasyonu olarak, Ankara İl Milli Eğitim Müdürü görevine atanan kıymetli hemşehrimiz Sayın Murat Küçükali’yi makamında ziyaret",
+      "status": "published"
+    },
+    {
+      "title": "Tokat konfederasyonu Genel başkanı Sayın Ahmet Yılmaz ve beraberindeki heyet  Türkiye Tes iş Genel Başkan yardımcısı Hemşehrimiz Sayın Hüseyin Özil beyi makamında ziyaret",
+      "url": "https://tokkon.com/tokat-konfederasyonu-genel-baskani-sayin-ahmet-yilmaz-ve-beraberindeki-heyet-turkiye-tes-is-genel-baskan-yardimcisi-hemsehrimiz-sayin-huseyin-ozil-beyi-makaminda-ziyaret/",
+      "date": "2026-04-12T16:41:57.195Z",
+      "content": "Tokat konfederasyonu Genel başkanı Sayın Ahmet Yılmaz ve beraberindeki heyet  Türkiye Tes iş Genel Başkan yardımcısı Hemşehrimiz Sayın Hüseyin Özil beyi makamında ziyaret",
+      "status": "published"
+    },
+    {
+      "title": "KANDİLİNİZ MÜBAREK OLSUN…",
+      "url": "https://tokkon.com/kandiliniz-mubarek-olsun/",
+      "date": "2026-04-12T16:41:57.195Z",
+      "content": "KANDİLİNİZ MÜBAREK OLSUN…",
+      "status": "published"
+    }
+  ]
+}
